@@ -85,3 +85,6 @@ class AudiusAPI {
 }
 
 export const audiusAPI = new AudiusAPI()
+export type { SongNode as Song } from "@/types/doubly-linked-list"
+
+

@@ -7,6 +7,7 @@ import { Suspense } from "react"
 import "./globals.css"
 
 export const metadata: Metadata = {
+  icons: "favicon.svg",
   title: "SantyMusic - Reproductor de Música",
   description: "Reproductor de música moderno y minimalista",
 }

@@ -24,7 +24,7 @@ export default function MusicPlayer() {
     const list = new DoublyLinkedList()
     sampleSongs.forEach((song) => list.append(song))
     return list
-  }, [])    
+  }, [])
 
   const [currentSong, setCurrentSong] = useState<SongNode | null>(playlist.getCurrentSong())
   const [isPlaying, setIsPlaying] = useState(false)
@@ -255,9 +255,10 @@ export default function MusicPlayer() {
           <div className="container mx-auto px-6 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center music-glow">
-                  <Music className="w-5 h-5 text-primary-foreground" />
+                <div className="mx-auto overflow-hidden rounded-full w-[50px] h-[50px]">
+                  <img src="/favicon.svg" alt="Logo" className="w-full h-full object-cover" />
                 </div>
+
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                   SantyMusic
                 </h1>
@@ -672,9 +673,8 @@ export default function MusicPlayer() {
                 {displayedSongs.map((song) => (
                   <Card
                     key={song.id}
-                    className={`p-4 cursor-pointer transition-all duration-300 hover:bg-card/80 border-border/50 group ${
-                      currentSong?.id === song.id ? "bg-primary/10 border-primary/30 music-glow" : "bg-card/30"
-                    }`}
+                    className={`p-4 cursor-pointer transition-all duration-300 hover:bg-card/80 border-border/50 group ${currentSong?.id === song.id ? "bg-primary/10 border-primary/30 music-glow" : "bg-card/30"
+                      }`}
                     onClick={() => handleSongSelect(song)}
                   >
                     <div className="flex items-center justify-between">
@@ -686,9 +686,8 @@ export default function MusicPlayer() {
                               alt={`${song.title} artwork`}
                               width={48}
                               height={48}
-                              className={`object-cover rounded-full ${
-                                currentSong?.id === song.id && isPlaying ? "wave-animation" : ""
-                              }`}
+                              className={`object-cover rounded-full ${currentSong?.id === song.id && isPlaying ? "wave-animation" : ""
+                                }`}
                             />
                           ) : (
                             <Music className="w-5 h-5 text-primary" />
